@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paste or import a document and let your own Gemini key flag issues, risks and inconsistencies for you to review, in one local place. Keep your documents on your device and export the review notes. All data stays on your device. No servers, no accounts, no telemetry." />
+  <title>DocScope — Local-first document review with AI issue flags</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>DocScope</h1>
+        <p class="tagline">Local-first document review with AI issue flags</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">DocScope — Local-first document review with AI issue flags. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "DocScope",
+  "modules": [
+    "db",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "docaudit",
+    "pro"
+  ],
+  "primaryTab": "docaudit",
+  "modulesCfg": {
+    "db": {
+      "name": "docaudit",
+      "version": 1,
+      "stores": [
+        {
+          "name": "docs",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            {
+              "name": "name",
+              "keyPath": "name"
+            }
+          ]
+        }
+      ]
+    },
+    "settings": {
+      "storageKey": "docaudit_ai_key",
+      "providers": [
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
+      ]
+    },
+    "limit": {
+      "prefix": "docaudit_ai_",
+      "max": 20
+    },
+    "docaudit": {
+      "maxChars": 20000
+    }
+  },
+  "ai": {
+    "required": [
+      "summary",
+      "issues",
+      "nextSteps"
+    ],
+    "prompt": "You are a document review assistant. Based on the document below, list issues, risks, and inconsistencies a reader should verify: unclear or contradictory terms, missing dates or amounts, undefined parties, and structure or consistency problems. Use only the document provided. Do not give legal advice or interpret the law for the user. Flag issues, risks, and inconsistencies for the user to verify, and suggest consulting a lawyer where relevant. Respond with JSON only: {\"summary\":\"2-4 sentences\",\"issues\":[\"issue with where and why\"],\"nextSteps\":[\"step 1\",\"step 2\"]}. Return JSON only.",
+    "mock": {
+      "summary": "Review notes generated from the document you pasted (demo). Informational only, not legal advice.",
+      "issues": [
+        "The term \"effective date\" appears twice with different meanings - confirm which one applies."
+      ],
+      "nextSteps": [
+        "Ask each party to confirm the definitions section matches the body.",
+        "Check every amount against the schedule before signing."
+      ]
+    }
+  },
+  "vendorFsrs": false,
+  "vendorPdfjs": false,
+  "buyoutLink": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01ma2xpd4hzd7ax6t2jncs9adw&product=docaudit",
+  "proKey": "docaudit",
+  "proPrice": "14.99",
+  "about": {
+    "name": "DocScope",
+    "body": "<p>DocScope is a local-first document review tool. Paste or import a document, keep it on your device, and get AI flags for issues, risks and inconsistencies you can then verify yourself. No accounts, no servers, no telemetry.</p><h3>AI</h3><p>AI review uses a bring-your-own-key model: requests go directly from your browser to the provider you configure (Gemini in v1). We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan includes unlimited local documents, plus up to ~20 AI review runs per month (soft limit). Pro removes the AI limit and adds export of review notes.</p><h3>Scope</h3><p>DocScope is a document review and editing tool. It does not provide legal advice, and using it does not create an attorney-client relationship or make DocScope your lawyer. AI review is informational only and may contain errors. For legal matters, consult your own lawyer. v1 does not include document hosting or collaboration, a subscription, or a mobile native app.</p>"
+  }
+};</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>
