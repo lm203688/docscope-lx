@@ -1,0 +1,51 @@
+{
+  "name": "DocScope",
+  "shortName": "DocScope",
+  "tagline": "Local-first document review with AI issue flags",
+  "description": "Paste or import a document and let your own Gemini key flag issues, risks and inconsistencies for you to review, in one local place. Keep your documents on your device and export the review notes. All data stays on your device. No servers, no accounts, no telemetry.",
+  "theme": "#0f766e",
+  "category": "Productivity",
+  "price": 14.99,
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "Review and store documents locally, plus up to ~20 AI review runs per month", "aiLimit": "up to ~20 AI review runs per month" },
+  "pro": { "text": "Everything in Free, unlimited AI review runs and export of review notes", "price": "$14.99 once" },
+  "features": [
+    "Paste or import a document (plain text)",
+    "AI review flags issues, risks and inconsistencies (bring your own Gemini key)",
+    "Keep documents and review notes on your device",
+    "Export review notes (Pro)",
+    "All data stays on your device (IndexedDB, offline first)",
+    "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB); nothing is uploaded" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini - we are not in the middle" },
+    { "label": "Export", "value": "Export review notes (Pro)" },
+    { "label": "Price", "value": "$14.99 one-time (Pro); Free tier with soft limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "DocScope vs writing subscriptions",
+    "headers": ["DocScope", "Writing subscriptions"],
+    "rows": [
+      ["$14.99 once", "$6-15/month"],
+      ["Documents stay on your device", "Cloud account required"],
+      ["AI review with your own key", "AI bundled in the subscription"]
+    ]
+  },
+  "faq": [
+    { "q": "Where are my documents stored?", "a": "On your device in IndexedDB. Nothing is uploaded, and the app works offline." },
+    { "q": "How does the AI review work?", "a": "It uses a bring-your-own-key model. The document text is sent straight from your browser to the provider you configure (Gemini); we are not in the middle and we do not store it." },
+    { "q": "Is this legal advice?", "a": "No. DocScope is a document review and editing tool. It does not provide legal advice, and using it does not create an attorney-client relationship or make DocScope your lawyer. AI review is informational only and may contain errors. For legal matters, consult your own lawyer." },
+    { "q": "Is there a free version?", "a": "Yes - store and review documents locally, plus up to ~20 AI review runs per month. Pro removes the AI limit and adds export of review notes." },
+    { "q": "How much is Pro?", "a": "$14.99 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + documents stay on your device + AI review flags issues for you to verify.",
+  "keywords": ["document review", "document checker", "review notes", "consistency check", "structure check", "writing tool", "proofread", "local", "offline", "privacy", "ai document review"],
+  "jsonldType": "SoftwareApplication",
+  "social": "DocScope: review documents locally with AI issue flags you verify yourself, $14.99 once.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": []
+}
